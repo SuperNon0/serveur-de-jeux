@@ -321,13 +321,18 @@ main() {
   etape "4/6 Ajout du module MCP"
   installer_mcp
   etape "5/6 Ajout de Minecraft et de Palworld"
-  local memoire disque url
+  local memoire disque url modele jeux=""
+  for modele in vanilla/egg-vanilla-minecraft.yaml paper/egg-paper.yaml purpur/egg-purpur.yaml spigot/egg-spigot.yaml \
+    forge/egg-forge-minecraft.yaml neoforge/egg-neo-forge.json fabric/egg-fabric.yaml curseforge/egg-curse-forge-generic.yaml; do
+    jeux+="$EGGS_MINECRAFT/java/$modele,"
+  done
+  jeux+="$EGGS_STEAM/palworld/egg-palworld.yaml"
   memoire=$(awk '/^MemTotal:/ {print int($2/1024) - 1536}' /proc/meminfo)
   disque=$(df -Pm / | awk 'NR==2 {print int($4 * 0.9)}')
   url=$(sed -n 's/^APP_URL=//p' "$DOSSIER/.env")
   if [ ! -f /etc/pelican/config.yml ]; then
     regler_noeud "$url" "${url#http://}" 0 "" -e NOEUD_MEMOIRE="$memoire" -e NOEUD_DISQUE="$disque" -e PORTS="$PORTS" \
-      -e EGGS="$EGGS_MINECRAFT/java/paper/egg-paper.yaml,$EGGS_MINECRAFT/java/vanilla/egg-vanilla-minecraft.yaml,$EGGS_MINECRAFT/java/fabric/egg-fabric.yaml,$EGGS_STEAM/palworld/egg-palworld.yaml"
+      -e EGGS="$jeux"
   fi
   systemctl daemon-reload
   systemctl enable --now wings
@@ -336,7 +341,7 @@ main() {
   cat > "$ETAT/resume" <<FIN
 Panneau (depuis chez toi) : $url
 Compte                    : $ADMIN_NOM ($ADMIN_EMAIL)
-Jeux prêts à créer        : Minecraft (Paper, Vanilla, Fabric) et Palworld
+Jeux prêts à créer        : Minecraft (Vanilla, Paper, Purpur, Spigot, Forge, NeoForge, Fabric, packs CurseForge) et Palworld
 Fichiers par SFTP         : ${url#http://}, port 2022
 FIN
   etape "TERMINE"
