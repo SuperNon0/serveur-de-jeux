@@ -45,8 +45,8 @@ adresse_ip() { ip -4 route get 1.1.1.1 | sed -n 's/.* src \([0-9.]*\).*/\1/p'; }
 
 installer_paquets() {
   export DEBIAN_FRONTEND=noninteractive
-  essayer apt-get update -q
-  essayer apt-get install -y -q docker.io docker-compose-v2 git curl ca-certificates openssl
+  essayer apt-get -o DPkg::Lock::Timeout=300 update -q
+  essayer apt-get -o DPkg::Lock::Timeout=300 install -y -q docker.io docker-compose-v2 git curl ca-certificates openssl
   systemctl enable --now docker
 }
 
@@ -136,6 +136,7 @@ $node->saveOrFail();
 if ($nouveau) {
     app(AssignmentService::class)->handle($node, [
         'allocation_ip' => '0.0.0.0',
+        'allocation_alias' => getenv('NOEUD_ADRESSE'),
         'allocation_ports' => explode(',', getenv('PORTS')),
     ]);
 }

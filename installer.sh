@@ -59,6 +59,7 @@ nettoyer() {
   fi
 }
 trap nettoyer EXIT
+trap 'printf "\n\033[1;31mErreur :\033[0m une commande a échoué (ligne %s : %s).\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
 
 entier() { [[ "$2" =~ ^[1-9][0-9]*$ ]] || erreur "$1 doit être un nombre entier (reçu : $2)."; }
 
