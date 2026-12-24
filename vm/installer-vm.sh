@@ -134,6 +134,7 @@ if ($nouveau) {
 $node->saveOrFail();
 
 if ($nouveau) {
+    App\Models\User::query()->first()?->forceFill(['language' => 'fr', 'timezone' => 'Europe/Paris'])->saveQuietly();
     app(AssignmentService::class)->handle($node, [
         'allocation_ip' => '0.0.0.0',
         'allocation_alias' => getenv('NOEUD_ADRESSE'),
