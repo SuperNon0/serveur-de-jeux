@@ -6,7 +6,7 @@
 | Adresse publique | Va vers | Authentik |
 |---|---|---|
 | `pelican.super-nono.cc` | `http://IP_MACHINE:80` | oui, sauf les chemins ci-dessous |
-| `pelican-noeud.super-nono.cc` | `http://IP_MACHINE:8080` (avec WebSocket) | oui, sauf les chemins ci-dessous |
+| `noeud-pelican.super-nono.cc` | `http://IP_MACHINE:8080` (avec WebSocket) | oui, sauf les chemins ci-dessous |
 
 Chemins de `pelican.super-nono.cc` à laisser passer sans Authentik, car Claude les appelle sans navigateur :
 
@@ -14,7 +14,7 @@ Chemins de `pelican.super-nono.cc` à laisser passer sans Authentik, car Claude 
 - `/oauth/mcp/register`, `/oauth/mcp/token`, `/oauth/mcp/revoke`
 - `/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`
 
-Chemins de `pelican-noeud.super-nono.cc` à laisser passer sans Authentik :
+Chemins de `noeud-pelican.super-nono.cc` à laisser passer sans Authentik :
 
 - `/api/`, `/upload/file`, `/download/`
 
@@ -33,7 +33,7 @@ Wings refuse toute demande sans jeton signé par le panneau.
 ## Ensuite, dans la machine
 
 ```bash
-jeux-domaine pelican.super-nono.cc pelican-noeud.super-nono.cc IP_DE_LA_PASSERELLE
+jeux-domaine pelican.super-nono.cc noeud-pelican.super-nono.cc IP_DE_LA_PASSERELLE
 ```
 
 Depuis Proxmox : `qm guest exec NUMERO --timeout 300 -- jeux-domaine ...` avec les mêmes trois valeurs.

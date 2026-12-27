@@ -217,7 +217,7 @@ FIN
   cat > /usr/local/sbin/jeux-domaine <<'FIN'
 #!/usr/bin/env bash
 # Passe le panneau de l'adresse locale à l'adresse internet, une fois la Passerelle réglée.
-# Exemple : jeux-domaine pelican.super-nono.cc pelican-noeud.super-nono.cc 192.168.1.20
+# Exemple : jeux-domaine pelican.super-nono.cc noeud-pelican.super-nono.cc 192.168.1.20
 set -Eeuo pipefail
 . /usr/local/sbin/jeux-commun.sh
 [ $# = 3 ] || { echo "Utilisation : jeux-domaine ADRESSE_PANNEAU ADRESSE_NOEUD IP_PASSERELLE" >&2; exit 1; }
